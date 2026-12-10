@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const WalletApp());
 
@@ -42,7 +42,7 @@ class _WalletHomeState extends State<WalletHome> {
   void transfer(String name, double amount) {
     setState(() {
       balance -= amount;
-      records.insert(0, Tx(name, 'LOCAL-' + DateTime.now().millisecondsSinceEpoch.toString(), -amount, DateTime.now()));
+      records.insert(0, Tx(name, 'LOCAL-${DateTime.now().millisecondsSinceEpoch}', -amount, DateTime.now()));
       tab = 0;
     });
     ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Local transfer record created. No money was moved.')));
@@ -97,7 +97,7 @@ class Dashboard extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         const Text('AVAILABLE BALANCE', style: TextStyle(color: Colors.white70, fontSize: 11, letterSpacing: 1.2)),
         const SizedBox(height: 10),
-        Text('৳ ' + balance.toStringAsFixed(2), style: const TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.w800)),
+        Text('৳ ${balance.toStringAsFixed(2)}', style: const TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.w800)),
         const SizedBox(height: 20),
         const Row(children: [Icon(Icons.shield_outlined, color: Colors.white70, size: 17), SizedBox(width: 7), Text('Local account overview', style: TextStyle(color: Colors.white70, fontSize: 12))]),
       ]),
@@ -113,7 +113,7 @@ class Dashboard extends StatelessWidget {
       _Action(icon: Icons.receipt_long_rounded, label: 'History', color: const Color(0xFFFF9B43), onTap: () => _toast(context, 'Open Activity from the navigation bar.')),
     ]),
     const SizedBox(height: 28),
-    Row(children: [const Text('Recent activity', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: dark)), const Spacer(), Text(records.length.toString() + ' records', style: const TextStyle(color: Colors.black45, fontSize: 12))]),
+    Row(children: [const Text('Recent activity', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: dark)), const Spacer(), Text('${records.length} records', style: const TextStyle(color: Colors.black45, fontSize: 12))]),
     const SizedBox(height: 10),
     ...records.take(4).map((tx) => TxTile(tx: tx)),
   ]);
@@ -130,7 +130,7 @@ class _Action extends StatelessWidget {
     onTap: onTap,
     borderRadius: BorderRadius.circular(18),
     child: Container(padding: const EdgeInsets.symmetric(vertical: 17), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)), child: Column(children: [
-      Container(width: 43, height: 43, decoration: BoxDecoration(color: color.withOpacity(.12), borderRadius: BorderRadius.circular(14)), child: Icon(icon, color: color)),
+      Container(width: 43, height: 43, decoration: BoxDecoration(color: color.withValues(alpha: .12), borderRadius: BorderRadius.circular(14)), child: Icon(icon, color: color)),
       const SizedBox(height: 9),
       Text(label, style: const TextStyle(fontWeight: FontWeight.w700, color: dark, fontSize: 12)),
     ])),
@@ -178,7 +178,7 @@ class _TransferPageState extends State<TransferPage> {
       const Icon(Icons.account_balance_wallet_outlined, color: primary),
       const SizedBox(width: 12),
       const Expanded(child: Text('Available balance', style: TextStyle(color: Colors.black54))),
-      Text('৳ ' + widget.balance.toStringAsFixed(2), style: const TextStyle(fontWeight: FontWeight.w800, color: dark)),
+      Text('৳ ${widget.balance.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.w800, color: dark)),
     ])),
     const SizedBox(height: 22),
     _input('Recipient name or local ID', name, Icons.person_outline, textCapitalization: TextCapitalization.words),
@@ -217,7 +217,7 @@ class TxTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final incoming = tx.amount > 0;
     return Container(margin: const EdgeInsets.only(bottom: 10), padding: const EdgeInsets.all(15), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(17)), child: Row(children: [
-      Container(width: 42, height: 42, decoration: BoxDecoration(color: (incoming ? const Color(0xFF16A783) : primary).withOpacity(.12), borderRadius: BorderRadius.circular(14)), child: Icon(incoming ? Icons.south_west_rounded : Icons.north_east_rounded, color: incoming ? const Color(0xFF16A783) : primary)),
+      Container(width: 42, height: 42, decoration: BoxDecoration(color: (incoming ? const Color(0xFF16A783) : primary).withValues(alpha: .12), borderRadius: BorderRadius.circular(14)), child: Icon(incoming ? Icons.south_west_rounded : Icons.north_east_rounded, color: incoming ? const Color(0xFF16A783) : primary)),
       const SizedBox(width: 12),
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(tx.name, style: const TextStyle(fontWeight: FontWeight.w700, color: dark)),
@@ -225,9 +225,9 @@ class TxTile extends StatelessWidget {
         Text(tx.ref, style: const TextStyle(color: Colors.black45, fontSize: 11)),
       ])),
       Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-        Text((incoming ? '+' : '-') + '৳ ' + tx.amount.abs().toStringAsFixed(2), style: TextStyle(fontWeight: FontWeight.w800, color: incoming ? const Color(0xFF16A783) : dark)),
+        Text('${incoming ? '+' : '-'}৳ ${tx.amount.abs().toStringAsFixed(2)}', style: TextStyle(fontWeight: FontWeight.w800, color: incoming ? const Color(0xFF16A783) : dark)),
         const SizedBox(height: 4),
-        Text(tx.date.day.toString() + '/' + tx.date.month.toString() + '/' + tx.date.year.toString(), style: const TextStyle(color: Colors.black45, fontSize: 10)),
+        Text('${tx.date.day}/${tx.date.month}/${tx.date.year}', style: const TextStyle(color: Colors.black45, fontSize: 10)),
       ]),
     ]));
   }
