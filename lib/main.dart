@@ -1,4 +1,6 @@
-import 'package:material_ui/material_ui.dart';
+// The Flutter SDK's Material library remains the available UI dependency.
+// ignore_for_file: deprecated_member_use
+import 'package:flutter/material.dart';
 
 void main() => runApp(const WalletApp());
 
